@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Info Harga UP Payment</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            max-width: 480px;
+            width: 100%;
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            color: #1a3a5f;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #2d3748;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group select:focus {
+            border-color: #3182ce;
+        }
+
+        .btn-cek {
+            width: 100%;
+            background-color: #ff6b00;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-cek:hover {
+            background-color: #e05e00;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #ebf8ff;
+            border-left: 5px solid #3182ce;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .result-box.active {
+            display: block;
+        }
+
+        .result-title {
+            font-size: 14px;
+            color: #2b6cb0;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .result-price {
+            font-size: 24px;
+            color: #2d3748;
+            font-weight: 800;
+        }
+
+        .result-detail {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .btn-action-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-benefit {
+            flex: 1;
+            background-color: #3182ce;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-benefit:hover {
+            background-color: #2b6cb0;
+        }
+
+        .btn-order {
+            flex: 1;
+            background-color: #5865F2; /* Warna khas Blurple Discord */
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-order:hover {
+            background-color: #4752C4;
+        }
+
+        .benefit-content {
+            margin-top: 12px;
+            padding: 14px;
+            background-color: #fff;
+            border: 1px dashed #3182ce;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #2d3748;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .benefit-content.show {
+            display: block;
+        }
+        
+        .benefit-content ul {
+            padding-left: 18px;
+            margin-top: 5px;
+        }
+        
+        .benefit-content li {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Info Harga UP Payment</h2>
+        <p>Estimasi proses sesuai antrean juragan</p>
+    </div>
+
+    <div class="form-group">
+        <label for="jenis-payment">Mau Order Payment Apa?</label>
+        <select id="jenis-payment">
+            <option value="">-- Pilih Layanan Upgrade --</option>
+            <option value="dana">Upgrade DANA</option>
+            <option value="gopay">Upgrade GoPay</option>
+            <option value="ovo">Upgrade OVO</option>
+            <option value="orkut_qris">Upgrade Orkut / QRIS</option>
+            <option value="murid_up">Murid UP Payment</option>
+        </select>
+    </div>
+
+    <button class="btn-cek" onclick="cekHargaPayment()">Cek Harga & Antrean</button>
+
+    <div class="result-box" id="HasilTarif">
+        <div class="result-title">Detail Order</div>
+        <div class="result-price" id="output-harga">Rp 0</div>
+        <div class="result-detail" id="output-status">Status Antrean: -</div>
+        
+        <div class="btn-action-group">
+            <button class="btn-benefit" onclick="toggleBenefit()">Cek Benefit</button>
+            <a href="https://discord.com/users/1497107306276454420" target="_blank" class="btn-order">Order Here</a>
+        </div>
+
+        <div class="benefit-content" id="output-benefit"></div>
+    </div>
+</div>
+
+<script>
+    const dataPayment = {
+        "dana": {
+            nama: "Upgrade DANA Premium",
+            hargaDasar: "Rp 120.000",
+            antrean: "Sedikit Padat (Estimasi proses 4-12 hari)",
+            benefit: "<strong>Benefit Upgrade DANA:</strong><ul><li>Proses upgrade akun menjadi DANA Premium resmi.</li><li>Melonggarkan limit transaksi bulanan & penyimpanan saldo.</li><li>Bisa melakukan transfer saldo ke seluruh bank dan sesama e-wallet.</li></ul>"
+        },
+        "gopay": {
+            nama: "Upgrade GoPay Plus",
+            hargaDasar: "Rp 100.000",
+            antrean: "Lancar (Estimasi proses 1-3 hari)",
+            benefit: "<strong>Benefit Upgrade GoPay:</strong><ul><li>Akun berubah jadi GoPay Plus resmi.</li><li>Limit penyimpanan saldo naik drastis hingga Rp 20 Juta.</li><li>Membuka akses transfer rekening bank & fitur cicilan.</li></ul>"
+        },
+        "ovo": {
+            nama: "Upgrade OVO Premier",
+            hargaDasar: "Rp 90.000",
+            antrean: "Lancar (Estimasi proses 1-3 hari)",
+            benefit: "<strong>Benefit Upgrade OVO:</strong><ul><li>Akun berubah menjadi OVO Premier secara permanen.</li><li>Bebas kirim dana ke seluruh rekening bank dengan admin murah.</li><li>Menaikkan limit simpan saldo OVO Cash hingga Rp 20 Juta.</li></ul>"
+        },
+        "orkut_qris": {
+            nama: "Upgrade Orkut / QRIS",
+            hargaDasar: "Rp 70.000",
+            antrean: "Sedikit Padat (Estimasi antrian 1-7 hari, estimasi proses 30 menit)",
+            benefit: "<strong>Benefit Upgrade Orkut / QRIS:</strong><ul><li>Aktivasi pembuatan barcode merchant commercial.</li><li>Mendukung penerimaan pembayaran seluruh e-wallet & e-money.</li><li>Proses settlement/pencairan dana yang terstruktur dan aman.</li></ul>"
+        },
+        "murid_up": {
+            nama: "Murid UP Payment",
+            hargaDasar: "Rp 170.000",
+            antrean: "Gacor & Trik Work 100%",
+            benefit: "<strong>🔥 SPECIAL BENEFIT MURID UP PAYMENT:</strong><ul><li><strong>Akses Grup Murid UP Payment:</strong> Berisi pengajaran & metode eksklusif (No Pasaran, No Gallery, dan Tanpa KTP / Bahan).</li><li><strong>Bimbingan Langsung:</strong> Arahan *step-by-step* secara private/langsung dari Owner <strong>(Own/Hanzz)</strong>.</li><li><strong>Info Trik Terupdate:</strong> Pembaruan metode dan celah baru (*update*) yang dibagikan rutin setiap minggu atau setiap hari.</li><li><strong>Metode Kloning E-Wallet:</strong> Mendapatkan trik upgrade e-wallet (DANA, GoPay, OVO) tanpa menggunakan KTP, melainkan hanya menggunakan teks khusus yang disiapkan di dalam grup murid.</li><li><strong>Metode QRIS Tanpa KTP/Galeri:</strong> Mendapatkan trik lolos upgrade QRIS di berbagai aplikasi seperti <em>Orderkuota, SMP Payment, Vivapay, Wekios, Qiospay</em>, dan platform QRIS lainnya murni menggunakan teks sakti khusus di dalam grup tanpa pakai bahan KTP/Galeri fisik.</li></ul>"
+        }
+    };
+
+    function cekHargaPayment() {
+        const pilihan = document.getElementById("jenis-payment").value;
+        const resultBox = document.getElementById("HasilTarif");
+        const outputHarga = document.getElementById("output-harga");
+        const outputStatus = document.getElementById("output-status");
+        const benefitContent = document.getElementById("output-benefit");
+
+        if (pilihan === "") {
+            alert("Silakan pilih jenis layanan terlebih dahulu, juragan!");
+            return;
+        }
+
+        const produk = dataPayment[pilihan];
+
+        outputHarga.innerHTML = produk.hargaDasar;
+        outputStatus.innerHTML = `Layanan: <strong>${produk.nama}</strong><br>Status: <strong>${produk.antrean}</strong>`;
+        
+        benefitContent.innerHTML = produk.benefit;
+        benefitContent.classList.remove("show"); 
+        
+        resultBox.classList.add("active");
+    }
+
+    function toggleBenefit() {
+        const benefitContent = document.getElementById("output-benefit");
+        benefitContent.classList.toggle("show");
+    }
+</script>
+
+</body>
+</html>
